@@ -2,6 +2,29 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 도안 나눔 기간(아래 날짜 전)에는 메인으로 들어와도 도안 페이지로 보냅니다.
+   나눔이 끝나면 저절로 원래 메인 페이지로 돌아옵니다.
+   ※ 계속 감춰두고 싶으면 아래 날짜를 먼 미래(예: 2099-01-01)로 바꾸세요.
+     drawing 폴더의 '마감일.txt' 와 같은 날짜로 맞춰두면 됩니다.
+
+   소희님은 luckyyymommy.com/?me 로 한 번만 들어오면
+   이 브라우저에서는 나눔 기간에도 메인이 계속 그대로 보입니다.
+   (손님 눈으로 확인하려면 /?me=off) */
+(function () {
+  var reopen = "2026-09-03";   /* 이 날짜가 되면 메인이 다시 열립니다 */
+  try {
+    if (/[?&]me(=|&|$)/.test(location.search)) localStorage.setItem('lm_owner', '1');
+    if (/[?&]me=off/.test(location.search)) localStorage.removeItem('lm_owner');
+    if (localStorage.getItem('lm_owner') === '1') {
+      if (location.search) history.replaceState(null, '', location.pathname);
+      return;
+    }
+  } catch (e) {}
+  var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);  /* 한국 시간 */
+  if (today < reopen) location.replace('/drawing/');
+})();
+</script>
 <title>럭키마미</title>
 <meta name="description" content="아이와 함께 그리고 노는 엄마표 그림놀이. 럭키마미가 만든 도안과 기록.">
 <link rel="canonical" href="https://luckyyymommy.com/">
